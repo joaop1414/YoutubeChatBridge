@@ -37,16 +37,13 @@ internal sealed class EventoTeletransportarAlvoParaMetamorfo : EventoVotacao
 
         try
         {
-            // Usa a API autoritativa para manter a sequência do CustomNetworkTransform
-            // e a posição local do host sincronizadas com o SnapTo enviado aos clientes.
+            // RpcSnapTo usa a posição do Transform. GetTruePosition pode devolver
+            // o centro do collider, deixando o jogador visualmente um pouco abaixo.
             Vector3 posicao = metamorfo.transform.position;
             Vector2 destino = new Vector2(posicao.x, posicao.y);
-            bool teleportado = TeleporteAPI.Teleportar(alvo, destino);
-
+            alvo.NetTransform.RpcSnapTo(destino);
             YouTubeVoteBridgePlugin.Instance?.Log.LogInfo(
-                teleportado
-                    ? $"Evento metamorfose: alvo {alvo.Data.PlayerName} (PlayerId={alvo.PlayerId}) teleportado para o metamorfo {metamorfo.Data.PlayerName} (PlayerId={metamorfo.PlayerId})."
-                    : $"Evento metamorfose: TeleporteAPI não concluiu o teleporte do alvo PlayerId={alvo.PlayerId}.");
+                $"Evento metamorfose: alvo {alvo.Data.PlayerName} (PlayerId={alvo.PlayerId}) teleportado para o metamorfo {metamorfo.Data.PlayerName} (PlayerId={metamorfo.PlayerId}).");
         }
         catch (Exception ex)
         {
