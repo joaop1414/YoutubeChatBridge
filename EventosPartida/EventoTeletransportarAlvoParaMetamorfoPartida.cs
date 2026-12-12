@@ -32,11 +32,9 @@ internal sealed class EventoTeletransportarAlvoParaMetamorfoPartida : EventoVota
         try
         {
             Vector3 p = metamorfo.transform.position;
-            bool teleportado = TeleporteAPI.Teleportar(alvo, new Vector2(p.x, p.y));
+            alvo.NetTransform.RpcSnapTo(new Vector2(p.x, p.y));
             YouTubeVoteBridgePlugin.Instance?.Log.LogInfo(
-                teleportado
-                    ? $"[Metamorfo/partida inteira] Alvo PlayerId={alvo.PlayerId} teleportado para metamorfo PlayerId={metamorfo.PlayerId}."
-                    : $"[Metamorfo/partida inteira] TeleporteAPI não concluiu o teleporte do alvo PlayerId={alvo.PlayerId}.");
+                $"[Metamorfo/partida inteira] Alvo PlayerId={alvo.PlayerId} teleportado para metamorfo PlayerId={metamorfo.PlayerId}.");
         }
         catch (Exception ex)
         {
