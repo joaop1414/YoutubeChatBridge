@@ -4941,20 +4941,12 @@ public static class YouTubeVoteShapeshiftCheckPatch
             else
                 EventoTeletransportarAlvoParaMetamorfoPartida.AoTentarMetamorfosear(__instance, target);
 
-            // Mesmo padrão do EHR: rejeitar explicitamente a habilidade para o
-            // cliente limpar o estado/ovo, em vez de engolir o RPC de shapeshift.
-            try
-            {
-                __instance.RpcRejectShapeshift();
-            }
-            catch (Exception ex)
-            {
-                YouTubeVoteBridgePlugin.Instance?.Log.LogWarning(
-                    "Evento metamorfose: falha ao enviar RpcRejectShapeshift: " + ex.Message);
-            }
-
+            // CheckShapeshift é executado antes de o jogo iniciar o shapeshift.
+            // Retornar false já cancela a solicitação localmente; não enviamos
+            // RpcRejectShapeshift adicional, que pode deixar a habilidade em estado
+            // inconsistente quando a solicitação é interceptada nesta etapa.
             YouTubeVoteBridgePlugin.Instance?.Log.LogInfo(
-                $"Evento metamorfose: tentativa rejeitada em CheckShapeshift; metamorfo={__instance.PlayerId}, alvo={target.PlayerId}.");
+                $"Evento metamorfose: solicitação cancelada antes da transformação; metamorfo={__instance.PlayerId}, alvo={target.PlayerId}.");
             return false;
         }
 
